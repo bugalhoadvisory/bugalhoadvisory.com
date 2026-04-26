@@ -8,705 +8,152 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-
   <style>
     :root {
       --navy: #0D1B2A;
       --navy-mid: #1B2E44;
       --navy-light: #243B55;
       --blue: #1A4B7C;
-      --blue-bright: #2563A8;
       --gold: #C8A84B;
       --gold-light: #E0C068;
       --white: #FFFFFF;
       --off-white: #F4F7FB;
       --silver: #A8B8CC;
-      --text-dark: #0D1B2A;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--off-white); overflow-x: hidden; }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--navy);
-      color: var(--off-white);
-      overflow-x: hidden;
-    }
-
-    /* NAV */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1.5rem 5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.4rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
       background: linear-gradient(to bottom, rgba(13,27,42,0.97), transparent);
       border-bottom: 1px solid rgba(200,168,75,0.1);
     }
-
-    .nav-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--white);
-      text-decoration: none;
-    }
-
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 0.06em; }
     .nav-brand span { color: var(--gold); }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--silver);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); text-decoration: none; transition: color 0.3s; }
     .nav-links a:hover { color: var(--gold); }
 
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
-    }
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%); }
+    .hero::before { content: ''; position: absolute; top: -20%; right: 30%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26,75,124,0.25) 0%, transparent 70%); pointer-events: none; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 6rem 5rem; position: relative; z-index: 1; }
+    .hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 700; line-height: 1.05; color: var(--white); margin-bottom: 0.4rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+    .hero-title em { font-style: italic; color: var(--silver); font-weight: 400; }
+    .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 400; font-style: italic; color: var(--silver); margin-bottom: 2.5rem; line-height: 1.4; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+    .hero-desc { font-size: 1rem; font-weight: 300; line-height: 1.8; color: var(--off-white); max-width: 480px; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease forwards 1s; }
+    .btn-primary { display: inline-block; padding: 0.9rem 2.2rem; background: var(--gold); color: var(--navy); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: background 0.3s, transform 0.2s; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary { display: inline-block; padding: 0.9rem 2.2rem; border: 1px solid rgba(200,168,75,0.5); color: var(--off-white); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: border-color 0.3s, color 0.3s, transform 0.2s; }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-photo-wrap { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
+    .hero-photo-wrap::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--navy) 0%, rgba(13,27,42,0.2) 40%, transparent 60%), linear-gradient(to top, var(--navy) 0%, transparent 30%); z-index: 1; }
+    .hero-photo { height: 90%; width: auto; object-fit: cover; object-position: top center; opacity: 0; animation: fadeIn 1.2s ease forwards 0.6s; position: relative; z-index: 0; }
+    .hero-right::after { content: ''; position: absolute; left: 0; top: 15%; bottom: 15%; width: 1px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); z-index: 2; }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -20%;
-      right: 30%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(26,75,124,0.25) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem 4rem 6rem 5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.2s;
-    }
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3rem, 5vw, 5rem);
-      font-weight: 700;
-      line-height: 1.05;
-      color: var(--white);
-      margin-bottom: 0.4rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.4s;
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--silver);
-      font-weight: 400;
-    }
-
-    .hero-subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-      font-weight: 400;
-      font-style: italic;
-      color: var(--silver);
-      margin-bottom: 2.5rem;
-      line-height: 1.4;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.6s;
-    }
-
-    .hero-desc {
-      font-size: 1rem;
-      font-weight: 300;
-      line-height: 1.8;
-      color: var(--off-white);
-      max-width: 480px;
-      margin-bottom: 3rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.8s;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 1s;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      padding: 0.9rem 2.2rem;
-      background: var(--gold);
-      color: var(--navy);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.3s, transform 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      display: inline-block;
-      padding: 0.9rem 2.2rem;
-      border: 1px solid rgba(200,168,75,0.5);
-      color: var(--off-white);
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: border-color 0.3s, transform 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    /* HERO RIGHT */
-    .hero-right {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-photo-wrap {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .hero-photo-wrap::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, var(--navy) 0%, rgba(13,27,42,0.2) 40%, transparent 60%),
-                  linear-gradient(to top, var(--navy) 0%, transparent 30%);
-      z-index: 1;
-    }
-
-    .hero-photo {
-      height: 90%;
-      width: auto;
-      object-fit: cover;
-      object-position: top center;
-      opacity: 0;
-      animation: fadeIn 1.2s ease forwards 0.6s;
-      position: relative;
-      z-index: 0;
-    }
-
-    .hero-right::after {
-      content: '';
-      position: absolute;
-      left: 0; top: 15%; bottom: 15%;
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-      z-index: 2;
-    }
-
-    /* GOLD DIVIDER */
-    .gold-divider {
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold), transparent);
-      margin: 0 5rem;
-    }
+    .gold-divider { height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0 5rem; }
 
     /* ABOUT */
-    .about-strip {
-      background: var(--navy-mid);
-      padding: 5rem 5rem;
-      position: relative;
-      z-index: 1;
-    }
+    .about-strip { background: var(--navy-mid); padding: 5rem; position: relative; z-index: 1; }
+    .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+    .about-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .about-name { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 0.4rem; }
+    .about-role { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--silver); line-height: 1.5; margin-bottom: 1.5rem; }
+    .credentials { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .credential-tag { font-size: 0.68rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); border: 1px solid rgba(168,184,204,0.25); padding: 0.35rem 0.85rem; }
+    .about-text p { font-size: 1rem; font-weight: 300; line-height: 1.85; color: var(--off-white); margin-bottom: 1.2rem; }
 
-    .about-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 5rem;
-      align-items: start;
-    }
+    /* CREDENTIALS SECTION */
+    .credentials-section { padding: 6rem 5rem; position: relative; z-index: 1; }
+    .section-header { max-width: 1100px; margin: 0 auto 3.5rem; display: flex; align-items: baseline; gap: 1.5rem; border-bottom: 1px solid rgba(200,168,75,0.2); padding-bottom: 1.5rem; }
+    .section-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; color: var(--white); line-height: 1.15; }
+    .credentials-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+    .cred-block { padding: 2rem; border: 1px solid rgba(168,184,204,0.12); background: rgba(27,46,68,0.4); }
+    .cred-block-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--gold); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(200,168,75,0.2); }
+    .cred-item { font-size: 0.88rem; font-weight: 300; color: var(--silver); padding: 0.5rem 0; border-bottom: 1px solid rgba(168,184,204,0.08); line-height: 1.5; display: flex; gap: 0.7rem; align-items: flex-start; }
+    .cred-item::before { content: ''; display: block; width: 14px; height: 1px; background: var(--gold); margin-top: 0.65rem; flex-shrink: 0; }
+    .cred-item:last-child { border-bottom: none; }
+    .cred-item strong { color: var(--off-white); font-weight: 400; }
 
-    .about-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-    }
-
-    .about-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 0.4rem;
-    }
-
-    .about-role {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--silver);
-      line-height: 1.5;
-    }
-
-    .credentials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.8rem;
-    }
-
-    .credential-tag {
-      font-size: 0.68rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--silver);
-      border: 1px solid rgba(168,184,204,0.25);
-      padding: 0.35rem 0.85rem;
-    }
-
-    .about-text p {
-      font-size: 1rem;
-      font-weight: 300;
-      line-height: 1.85;
-      color: var(--off-white);
-      margin-bottom: 1.2rem;
-    }
+    /* BOOKS */
+    .books-grid { max-width: 1100px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .book-card { padding: 1.4rem 1.6rem; border: 1px solid rgba(200,168,75,0.15); background: rgba(13,27,42,0.5); position: relative; overflow: hidden; transition: border-color 0.3s; }
+    .book-card:hover { border-color: rgba(200,168,75,0.4); }
+    .book-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold); }
+    .book-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--white); line-height: 1.4; margin-bottom: 0.4rem; }
+    .book-publisher { font-size: 0.78rem; font-weight: 300; color: var(--silver); letter-spacing: 0.04em; }
 
     /* SERVICES */
-    .services {
-      padding: 6rem 5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-header {
-      max-width: 1100px;
-      margin: 0 auto 3.5rem;
-      display: flex;
-      align-items: baseline;
-      gap: 1.5rem;
-      border-bottom: 1px solid rgba(200,168,75,0.2);
-      padding-bottom: 1.5rem;
-    }
-
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 600;
-      color: var(--white);
-      line-height: 1.15;
-    }
-
-    .services-grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .service-card {
-      padding: 2.5rem 2rem;
-      border: 1px solid rgba(168,184,204,0.12);
-      background: rgba(27,46,68,0.4);
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s, border-color 0.3s;
-    }
-
-    .service-card:hover {
-      background: rgba(27,46,68,0.7);
-      border-color: rgba(200,168,75,0.3);
-    }
-
-    .service-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3rem;
-      font-weight: 700;
-      color: rgba(200,168,75,0.15);
-      line-height: 1;
-      margin-bottom: 1.5rem;
-    }
-
-    .service-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-
-    .service-desc {
-      font-size: 0.9rem;
-      font-weight: 300;
-      line-height: 1.75;
-      color: var(--silver);
-    }
-
-    .service-bar {
-      position: absolute;
-      bottom: 0; left: 0;
-      height: 2px;
-      width: 0;
-      background: var(--gold);
-      transition: width 0.4s ease;
-    }
-
+    .services { padding: 6rem 5rem; position: relative; z-index: 1; background: var(--navy-mid); }
+    .services-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card { padding: 2.5rem 2rem; border: 1px solid rgba(168,184,204,0.12); background: rgba(13,27,42,0.4); position: relative; overflow: hidden; transition: background 0.3s, border-color 0.3s; }
+    .service-card:hover { background: rgba(13,27,42,0.7); border-color: rgba(200,168,75,0.3); }
+    .service-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: rgba(200,168,75,0.15); line-height: 1; margin-bottom: 1.5rem; }
+    .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); margin-bottom: 1rem; line-height: 1.2; }
+    .service-desc { font-size: 0.9rem; font-weight: 300; line-height: 1.75; color: var(--silver); }
+    .service-bar { position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--gold); transition: width 0.4s ease; }
     .service-card:hover .service-bar { width: 100%; }
 
     /* REPORT */
-    .report-section {
-      background: var(--navy-mid);
-      padding: 6rem 5rem;
-      position: relative;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .report-section::before {
-      content: 'BRAZIL';
-      position: absolute;
-      right: -3rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16rem;
-      font-weight: 700;
-      color: rgba(26,75,124,0.08);
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    .report-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 3fr 2fr;
-      gap: 5rem;
-      align-items: start;
-      position: relative;
-      z-index: 1;
-    }
-
-    .report-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 600;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 1.2rem;
-    }
-
-    .report-desc {
-      font-size: 1rem;
-      font-weight: 300;
-      line-height: 1.85;
-      color: var(--off-white);
-      margin-bottom: 2rem;
-    }
-
-    .report-topics {
-      list-style: none;
-      margin-bottom: 2.5rem;
-    }
-
-    .report-topics li {
-      font-size: 0.9rem;
-      font-weight: 300;
-      color: var(--silver);
-      padding: 0.65rem 0;
-      border-bottom: 1px solid rgba(168,184,204,0.1);
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .report-topics li::before {
-      content: '';
-      display: block;
-      width: 20px;
-      height: 1px;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-
-    .report-visual {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .report-stat {
-      padding: 1.4rem 1.6rem;
-      border: 1px solid rgba(200,168,75,0.2);
-      background: rgba(13,27,42,0.5);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .report-stat::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--gold);
-    }
-
-    .stat-value {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
-
-    .stat-label {
-      font-size: 0.76rem;
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      color: var(--silver);
-    }
+    .report-section { padding: 6rem 5rem; position: relative; z-index: 1; overflow: hidden; }
+    .report-section::before { content: 'BRAZIL'; position: absolute; right: -3rem; top: 50%; transform: translateY(-50%); font-family: 'Cormorant Garamond', serif; font-size: 16rem; font-weight: 700; color: rgba(26,75,124,0.06); pointer-events: none; white-space: nowrap; }
+    .report-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 3fr 2fr; gap: 5rem; align-items: start; position: relative; z-index: 1; }
+    .report-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; color: var(--white); line-height: 1.2; margin-bottom: 1.2rem; }
+    .report-desc { font-size: 1rem; font-weight: 300; line-height: 1.85; color: var(--off-white); margin-bottom: 2rem; }
+    .report-topics { list-style: none; margin-bottom: 2.5rem; }
+    .report-topics li { font-size: 0.9rem; font-weight: 300; color: var(--silver); padding: 0.65rem 0; border-bottom: 1px solid rgba(168,184,204,0.1); display: flex; align-items: center; gap: 0.9rem; }
+    .report-topics li::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); flex-shrink: 0; }
+    .report-visual { display: flex; flex-direction: column; gap: 1rem; }
+    .report-stat { padding: 1.4rem 1.6rem; border: 1px solid rgba(200,168,75,0.2); background: rgba(13,27,42,0.5); position: relative; overflow: hidden; }
+    .report-stat::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold); }
+    .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 0.3rem; }
+    .stat-label { font-size: 0.76rem; font-weight: 300; color: var(--silver); }
 
     /* CONTACT */
-    .contact {
-      padding: 6rem 5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .contact-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .contact-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 600;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 1.2rem;
-    }
-
-    .contact-desc {
-      font-size: 1rem;
-      font-weight: 300;
-      line-height: 1.85;
-      color: var(--off-white);
-    }
-
-    .contact-links {
-      margin-top: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      color: var(--silver);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 300;
-      transition: color 0.3s;
-    }
-
+    .contact { background: var(--navy-mid); padding: 6rem 5rem; position: relative; z-index: 1; }
+    .contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .contact-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; color: var(--white); line-height: 1.2; margin-bottom: 1.2rem; }
+    .contact-desc { font-size: 1rem; font-weight: 300; line-height: 1.85; color: var(--off-white); }
+    .contact-links { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link { display: flex; align-items: center; gap: 1rem; color: var(--silver); text-decoration: none; font-size: 0.9rem; font-weight: 300; transition: color 0.3s; }
     .contact-link:hover { color: var(--gold); }
-
-    .contact-link-icon {
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(200,168,75,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: border-color 0.3s, background 0.3s;
-    }
-
-    .contact-link:hover .contact-link-icon {
-      border-color: var(--gold);
-      background: rgba(200,168,75,0.1);
-    }
-
-    .contact-link-icon svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
+    .contact-link-icon { width: 38px; height: 38px; border: 1px solid rgba(200,168,75,0.25); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color 0.3s, background 0.3s; }
+    .contact-link:hover .contact-link-icon { border-color: var(--gold); background: rgba(200,168,75,0.1); }
+    .contact-link-icon svg { width: 16px; height: 16px; fill: currentColor; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-
-    .form-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--silver);
-    }
-
-    .form-input, .form-textarea {
-      background: rgba(27,46,68,0.6);
-      border: 1px solid rgba(168,184,204,0.18);
-      color: var(--off-white);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 300;
-      padding: 0.85rem 1.1rem;
-      outline: none;
-      transition: border-color 0.3s;
-      width: 100%;
-    }
-
-    .form-input:focus, .form-textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .form-input::placeholder, .form-textarea::placeholder {
-      color: rgba(168,184,204,0.35);
-    }
-
+    .form-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); }
+    .form-input, .form-textarea { background: rgba(27,46,68,0.6); border: 1px solid rgba(168,184,204,0.18); color: var(--off-white); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 300; padding: 0.85rem 1.1rem; outline: none; transition: border-color 0.3s; width: 100%; }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(168,184,204,0.35); }
     .form-textarea { resize: vertical; min-height: 130px; }
+    .form-submit { display: inline-block; padding: 1rem 2.5rem; background: var(--gold); color: var(--navy); font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.3s, transform 0.2s; align-self: flex-start; }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
 
-    .form-submit {
-      display: inline-block;
-      padding: 1rem 2.5rem;
-      background: var(--gold);
-      color: var(--navy);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      border: none;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-      align-self: flex-start;
-    }
-
-    .form-submit:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid rgba(200,168,75,0.15);
-      padding: 2rem 5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--navy);
-      position: relative;
-      z-index: 1;
-    }
-
-    .footer-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--silver);
-    }
-
+    footer { border-top: 1px solid rgba(200,168,75,0.15); padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center; background: var(--navy); position: relative; z-index: 1; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--silver); }
     .footer-brand span { color: var(--gold); }
+    .footer-copy { font-size: 0.76rem; font-weight: 300; color: rgba(168,184,204,0.4); }
 
-    .footer-copy {
-      font-size: 0.76rem;
-      font-weight: 300;
-      color: rgba(168,184,204,0.4);
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* ANIMATIONS */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    /* RESPONSIVE */
     @media (max-width: 900px) {
       nav { padding: 1.2rem 2rem; }
       .nav-links { display: none; }
       .hero { grid-template-columns: 1fr; min-height: auto; }
       .hero-left { padding: 7rem 2rem 3rem; }
       .hero-right { height: 65vw; }
-      .about-strip, .services, .report-section, .contact { padding: 4rem 2rem; }
+      .about-strip, .credentials-section, .services, .report-section, .contact { padding: 4rem 2rem; }
       .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .credentials-grid { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: 1fr; }
       .services-grid { grid-template-columns: 1fr; }
       .report-inner { grid-template-columns: 1fr; gap: 3rem; }
       .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
@@ -722,6 +169,7 @@
     <a class="nav-brand" href="#">Bugalho<span>.</span>Advisory</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
+      <li><a href="#credentials">Credentials</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#report">Reports</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -731,18 +179,9 @@
   <section class="hero">
     <div class="hero-left">
       <p class="hero-eyebrow">Brazilian Regulatory &amp; Political Risk</p>
-      <h1 class="hero-title">
-        Understanding<br />
-        Brazil<br />
-        <em>from the inside.</em>
-      </h1>
+      <h1 class="hero-title">Understanding<br />Brazil<br /><em>from the inside.</em></h1>
       <p class="hero-subtitle">Strategic advisory for European companies.</p>
-      <p class="hero-desc">
-        Brazil is one of the most complex regulatory environments in the world.
-        Navigating it requires more than reading the legislation. It requires knowing
-        how institutions behave, how enforcement decisions are made, and where the
-        genuine pressure points are.
-      </p>
+      <p class="hero-desc">Brazil is one of the most complex regulatory environments in the world. Navigating it requires more than reading the legislation. It requires knowing how institutions behave, how enforcement decisions are made, and where the genuine pressure points are.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn-primary">Get in Touch</a>
         <a href="#report" class="btn-secondary">Read the Report</a>
@@ -770,29 +209,88 @@
           <span class="credential-tag">Compliance</span>
           <span class="credential-tag">Public Procurement</span>
           <span class="credential-tag">20+ Years</span>
+          <span class="credential-tag">6 Books Published</span>
+          <span class="credential-tag">Post-Graduate Professor</span>
         </div>
       </div>
       <div class="about-text">
-        <p>
-          I am a Brazilian lawyer with over twenty years of experience in Public Law,
-          Administrative Law, regulatory compliance and institutional relations. I served
-          as Municipal Secretary of Legal Affairs for Bauru, São Paulo, and have spent
-          two decades at the intersection of law, politics and public governance in Brazil.
-        </p>
-        <p>
-          I advise European companies on the regulatory, political and geopolitical
-          dimensions of operating in Brazil. My work translates the complexity of the
-          Brazilian institutional environment into actionable intelligence for companies
-          that need to make informed decisions before they are forced to make expensive ones.
-        </p>
-        <p>
-          My research focuses on critical minerals, digital sovereignty and the geopolitical
-          repositioning of Brazil in the context of global supply chain reconfiguration.
-          I publish regularly on Brazilian regulatory developments for international audiences.
-        </p>
+        <p>I am a Brazilian lawyer with over twenty years of experience in Public Law, Administrative Law, regulatory compliance and institutional relations. I served as Municipal Secretary of Legal Affairs for Bauru, São Paulo, and have spent two decades at the intersection of law, politics and public governance in Brazil.</p>
+        <p>I advise European companies on the regulatory, political and geopolitical dimensions of operating in Brazil. My work translates the complexity of the Brazilian institutional environment into actionable intelligence for companies that need to make informed decisions before they are forced to make expensive ones.</p>
+        <p>I have authored six legal publications, lectured in post-graduate programmes across Brazil for over fifteen years, and currently hold post-graduate qualifications in International Relations, Contemporary History and Corporate Law and Compliance. I publish regularly on Brazilian regulatory developments for international audiences.</p>
       </div>
     </div>
   </section>
+
+  <div class="gold-divider"></div>
+
+  <section class="credentials-section" id="credentials">
+    <div class="section-header">
+      <span class="section-label">Credentials</span>
+      <h2 class="section-title">Qualifications &amp; Experience</h2>
+    </div>
+    <div class="credentials-grid">
+      <div class="cred-block">
+        <div class="cred-block-title">Academic Formation</div>
+        <div class="cred-item"><span><strong>Post-Graduate — International Relations &amp; Contemporary History</strong><br />PUC Paraná — 2025 (in progress)</span></div>
+        <div class="cred-item"><span><strong>Post-Graduate — Corporate Law &amp; Compliance</strong><br />Escola Paulista de Direito — 2025</span></div>
+        <div class="cred-item"><span><strong>Executive Programme — Government Relations</strong><br />Insper São Paulo — 2016</span></div>
+        <div class="cred-item"><span><strong>MBA — Marketing &amp; Integrated Communications</strong><br />Barão de Mauá — 2014</span></div>
+        <div class="cred-item"><span><strong>Cycle of Studies in Policy and Strategy</strong><br />ADESG — Brazilian War College — 2007</span></div>
+        <div class="cred-item"><span><strong>Specialisation — Constitutional Law</strong><br />CEU São Paulo — 2005</span></div>
+        <div class="cred-item"><span><strong>Bachelor of Laws (LL.B.)</strong><br />Faculdade de Direito de Franca — 2004</span></div>
+      </div>
+      <div class="cred-block">
+        <div class="cred-block-title">Professional Experience</div>
+        <div class="cred-item"><span><strong>Senior Legal and Political Consultant</strong><br />Independent Practice — 2016 to present</span></div>
+        <div class="cred-item"><span><strong>Municipal Secretary of Legal Affairs</strong><br />City of Bauru, São Paulo — 2021 to 2024</span></div>
+        <div class="cred-item"><span><strong>Parliamentary Advisor</strong><br />Ribeirão Preto City Council — 2017 to 2019</span></div>
+        <div class="cred-item"><span><strong>Senior Partner — Lawyer</strong><br />Brasil Salomão e Matthes Advocacia — 2013 to 2016</span></div>
+        <div class="cred-item"><span><strong>Post-Graduate Professor</strong><br />Multiple Institutions — 2007 to present</span></div>
+        <div class="cred-item"><span><strong>Visiting Professor</strong><br />OAB Bar School, Ribeirão Preto — 2019 to present</span></div>
+      </div>
+      <div class="cred-block">
+        <div class="cred-block-title">Institutional Activities</div>
+        <div class="cred-item"><span><strong>State Commission — Legislative Relations</strong><br />OAB São Paulo — 2016 to 2020</span></div>
+        <div class="cred-item"><span><strong>Electoral Law Commission</strong><br />OAB São Paulo — 2013 to 2020</span></div>
+        <div class="cred-item"><span><strong>Administrative Law Commission</strong><br />OAB São Paulo — 2013 to 2015</span></div>
+        <div class="cred-item"><span><strong>Public Procurement Coordinator</strong><br />CIESP Ribeirão Preto — 2008 to 2012</span></div>
+        <div class="cred-item"><span><strong>Languages</strong><br />English: Advanced &nbsp;|&nbsp; Spanish: Intermediate &nbsp;|&nbsp; French: Basic &nbsp;|&nbsp; Russian: Basic reading</span></div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:4rem">
+      <span class="section-label">Publications</span>
+      <h2 class="section-title">Books</h2>
+    </div>
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="book-title">Defesa Nacional para Leigos: Por que a soberania também é sua?</div>
+        <div class="book-publisher">Editora Visão Internacional</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">Direito Eleitoral</div>
+        <div class="book-publisher">Editora JH Mizuno</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">Improbidade Administrativa</div>
+        <div class="book-publisher">Editora JH Mizuno</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">Revisaço para Concursos CESPE/CEBRASPE — Direito Eleitoral</div>
+        <div class="book-publisher">Editora Juspodivm</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">Comentários à Minirreforma Eleitoral 2015</div>
+        <div class="book-publisher">AGBook</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title">Curso para OAB — Direito Constitucional</div>
+        <div class="book-publisher">Editora Tático</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
 
   <section class="services" id="services">
     <div class="section-header">
@@ -803,31 +301,19 @@
       <div class="service-card">
         <div class="service-num">01</div>
         <h3 class="service-name">Regulatory Risk Assessment</h3>
-        <p class="service-desc">
-          Structured analysis of the regulatory exposure your company faces in Brazil.
-          LGPD compliance posture, public procurement eligibility, tax reform classification,
-          sector-specific obligations and enforcement risk mapping.
-        </p>
+        <p class="service-desc">Structured analysis of the regulatory exposure your company faces in Brazil. LGPD compliance posture, public procurement eligibility, tax reform classification, sector-specific obligations and enforcement risk mapping.</p>
         <div class="service-bar"></div>
       </div>
       <div class="service-card">
         <div class="service-num">02</div>
         <h3 class="service-name">Political Risk Monitoring</h3>
-        <p class="service-desc">
-          Continuous monitoring of Brazil's political environment and its implications
-          for business operations. Electoral scenario analysis, regulatory agency leadership
-          changes, legislative agenda tracking and policy direction forecasting.
-        </p>
+        <p class="service-desc">Continuous monitoring of Brazil's political environment and its implications for business operations. Electoral scenario analysis, regulatory agency leadership changes, legislative agenda tracking and policy direction forecasting.</p>
         <div class="service-bar"></div>
       </div>
       <div class="service-card">
         <div class="service-num">03</div>
         <h3 class="service-name">Market Entry Advisory</h3>
-        <p class="service-desc">
-          Strategic guidance for European companies considering entry into the Brazilian
-          market. Regulatory pathway analysis, compliance architecture design, local
-          partner due diligence and operational risk identification before commitment.
-        </p>
+        <p class="service-desc">Strategic guidance for European companies considering entry into the Brazilian market. Regulatory pathway analysis, compliance architecture design, local partner due diligence and operational risk identification before commitment.</p>
         <div class="service-bar"></div>
       </div>
     </div>
@@ -842,11 +328,7 @@
           <span class="section-label">Latest Publication</span>
         </div>
         <h2 class="report-title">Brazil Regulatory &amp; Political Risk Monitor — H2 2026</h2>
-        <p class="report-desc">
-          A comprehensive briefing on the key risk vectors that European companies
-          with operations or investment interests in Brazil should monitor. Written
-          for executives and legal teams that need substance, not summaries.
-        </p>
+        <p class="report-desc">A comprehensive briefing on the key risk vectors that European companies with operations or investment interests in Brazil should monitor. Written for executives and legal teams that need substance, not summaries.</p>
         <ul class="report-topics">
           <li>The October 2026 general elections and business implications by scenario</li>
           <li>LGPD enforcement in full maturity and what changed in 2026</li>
@@ -858,22 +340,10 @@
         <a href="mailto:gbugalho@gmail.com?subject=Brazil Risk Monitor 2026 — Request" class="btn-primary">Request the Report</a>
       </div>
       <div class="report-visual">
-        <div class="report-stat">
-          <div class="stat-value">80%+</div>
-          <div class="stat-label">Public debt as % of GDP — 2026 projection</div>
-        </div>
-        <div class="report-stat">
-          <div class="stat-value">Oct 4</div>
-          <div class="stat-label">General election — first round</div>
-        </div>
-        <div class="report-stat">
-          <div class="stat-value">75</div>
-          <div class="stat-label">ANPD enforcement actions planned 2026 and 2027</div>
-        </div>
-        <div class="report-stat">
-          <div class="stat-value">May 31</div>
-          <div class="stat-label">Fintech regularization deadline — Central Bank</div>
-        </div>
+        <div class="report-stat"><div class="stat-value">80%+</div><div class="stat-label">Public debt as % of GDP — 2026 projection</div></div>
+        <div class="report-stat"><div class="stat-value">Oct 4</div><div class="stat-label">General election — first round</div></div>
+        <div class="report-stat"><div class="stat-value">75</div><div class="stat-label">ANPD enforcement actions planned 2026 and 2027</div></div>
+        <div class="report-stat"><div class="stat-value">May 31</div><div class="stat-label">Fintech regularization deadline — Central Bank</div></div>
       </div>
     </div>
   </section>
@@ -885,43 +355,23 @@
           <span class="section-label">Contact</span>
         </div>
         <h2 class="contact-title">Let's have a direct conversation.</h2>
-        <p class="contact-desc">
-          If you are evaluating Brazil as a market, managing an existing operation,
-          or simply trying to understand what 2026 means for your company,
-          I am available for a first conversation. No obligations.
-        </p>
+        <p class="contact-desc">If you are evaluating Brazil as a market, managing an existing operation, or simply trying to understand what 2026 means for your company, I am available for a first conversation. No obligations.</p>
         <div class="contact-links">
           <a href="mailto:gbugalho@gmail.com" class="contact-link">
-            <div class="contact-link-icon">
-              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            </div>
+            <div class="contact-link-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
             gbugalho@gmail.com
           </a>
           <a href="https://www.linkedin.com/in/gustavobugalho" target="_blank" rel="noopener" class="contact-link">
-            <div class="contact-link-icon">
-              <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            </div>
+            <div class="contact-link-icon"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></div>
             linkedin.com/in/gustavobugalho
           </a>
         </div>
       </div>
       <form class="contact-form" action="mailto:gbugalho@gmail.com" method="get" enctype="text/plain">
-        <div class="form-group">
-          <label class="form-label" for="name">Name</label>
-          <input class="form-input" id="name" name="name" type="text" placeholder="Your full name" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="company">Company</label>
-          <input class="form-input" id="company" name="company" type="text" placeholder="Company name" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="email">Email</label>
-          <input class="form-input" id="email" name="email" type="email" placeholder="your@company.com" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="message">Message</label>
-          <textarea class="form-textarea" id="message" name="body" placeholder="Tell me briefly about your situation in Brazil or what you need." required></textarea>
-        </div>
+        <div class="form-group"><label class="form-label" for="name">Name</label><input class="form-input" id="name" name="name" type="text" placeholder="Your full name" required /></div>
+        <div class="form-group"><label class="form-label" for="company">Company</label><input class="form-input" id="company" name="company" type="text" placeholder="Company name" /></div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input class="form-input" id="email" name="email" type="email" placeholder="your@company.com" required /></div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea class="form-textarea" id="message" name="body" placeholder="Tell me briefly about your situation in Brazil or what you need." required></textarea></div>
         <button type="submit" class="form-submit">Send Message</button>
       </form>
     </div>
