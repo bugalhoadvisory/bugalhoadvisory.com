@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bugalhoadvisory.com/sitemap.xml

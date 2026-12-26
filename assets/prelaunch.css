@@ -1,0 +1,17 @@
+/* DEO-M05: bounded typography/spacing and functional accessibility repair. */
+.source-line .textlink{display:inline-block;margin-inline-start:.45em}
+.contact-refined .contact-form .field-pair:nth-of-type(2){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.contact-refined .contact-form .field-pair label+label{margin-top:0}
+@media(max-width:680px){.contact-refined .contact-form .field-pair:nth-of-type(2){grid-template-columns:minmax(0,1fr);gap:20px!important}.contact-refined .contact-form .field-pair label+label{margin-top:0}}
+/* Visible focus; no palette redesign. */
+:focus-visible{outline:3px solid #2946A4;outline-offset:4px}
+.dark :focus-visible,.home-hero :focus-visible,footer :focus-visible,.intelligence-hero :focus-visible,.home-publication :focus-visible{outline-color:#D5D8DF}
+
+/* Public RC: neutral bibliographic and identity blocks substitute assets withheld from public distribution. */
+.catalogue-tile{aspect-ratio:552/780;width:100%;max-width:240px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:18px;background:#171A20;color:#F8F8F5;border:1px solid #D5D8DF;box-shadow:0 12px 30px rgba(23,26,32,.12);text-align:left}
+.catalogue-tile img{width:32px;height:auto;background:#F8F8F5;padding:4px}
+.catalogue-tile span{font-family:var(--serif,Georgia);font-size:clamp(16px,2.3vw,26px);line-height:1.1}
+.catalogue-tile small{font-size:12px;color:#D5D8DF;line-height:1.45}
+.catalogue-tile.record-cover{min-width:72px;width:72px;padding:7px;gap:3px}
+.catalogue-tile.record-cover span{font-size:12px}.catalogue-tile.record-cover img{display:none}.catalogue-tile.record-cover small{font-size:8px}
+.founder-placeholder{display:grid;place-items:center;aspect-ratio:1122/1402;background:#D5D8DF;margin:0}.founder-placeholder img{width:112px;max-width:40%;height:auto;object-fit:contain}
