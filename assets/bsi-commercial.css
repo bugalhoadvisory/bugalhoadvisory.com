@@ -1,0 +1,36 @@
+
+/* Operation First Subscriber — unpublished design; Metropolitan Intelligence. */
+.bsi-plans,.bsi-includes{padding:clamp(42px,6vw,82px) 0;background:#f8f8f5;color:#171a20;border-top:1px solid #d5d8df}
+.bsi-plans h2,.bsi-includes h2{font-size:clamp(1.9rem,3.5vw,3rem);line-height:1.12;margin:0 0 16px;letter-spacing:-.025em}
+.bsi-intro{max-width:76ch;margin:0 0 30px}.bsi-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bsi-plan{background:#fff;border:1px solid #d5d8df;padding:clamp(18px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.bsi-plan h3{font:600 clamp(1.24rem,2.05vw,1.62rem)/1.2 "Source Serif 4",Georgia,serif;min-height:2.5em;margin:0}
+.bsi-plan p{margin:0}.bsi-plan .bsi-price{font:600 clamp(1.32rem,2.5vw,1.95rem)/1.15 "Source Serif 4",Georgia,serif;color:#171a20;overflow-wrap:anywhere}
+.bsi-other{font-size:.9rem;color:#535e70}.bsi-interest{margin-top:auto;align-self:flex-start;max-width:100%;white-space:normal;text-align:center}.bsi-founding{background:#edf1fb;border-top:4px solid #2946a4;border-color:#2946a4}
+.bsi-note{margin:20px 0 0;color:#535e70;font-size:.9rem}.bsi-includes{background:#fff}.bsi-includes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 42px}.bsi-includes-grid article{border-top:1px solid #d5d8df;padding-top:16px}.bsi-includes-grid h3{font-size:1.35rem;margin:0 0 8px}.bsi-includes-grid p{margin:0}.bsi-boundary{border-left:3px solid #2946a4;padding:14px 18px;background:#f8f8f5;margin:32px 0 0;max-width:100%}.bsi-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.bsi-plan-grid{grid-template-columns:1fr;gap:12px}.bsi-plan h3{min-height:auto}.bsi-includes-grid{grid-template-columns:1fr}.bsi-plan{gap:12px}}
+
+/* OFS-003: focused pre-launch, with no checkout or submission endpoint. */
+.bsi-launch-hero .notice{max-width:62ch}
+.bsi-plan-grid{align-items:stretch}
+.bsi-founding{background:#edf1fb;border:1px solid #2946a4;border-top:5px solid #2946a4}
+.bsi-plan .bsi-offer-tag{font:700 .78rem/1.35 Lato,Arial,sans-serif;text-transform:uppercase;letter-spacing:.055em;color:#2946a4}
+.bsi-founding .bsi-price{color:#2946a4}
+.bsi-interest-panel{border-top:1px solid #d5d8df;background:#f8f8f5;padding:clamp(40px,6vw,78px) 0;scroll-margin-top:24px}
+.bsi-interest-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(25px,6vw,80px);align-items:start}
+.bsi-interest-panel h2{font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.14;margin:0 0 16px}
+.bsi-interest-contact{border-left:3px solid #2946a4;padding:20px;background:white;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.bsi-interest-contact .textlink{overflow-wrap:anywhere;max-width:100%}
+.bsi-interest-contact p{font-size:.9rem;margin:0}
+.bsi-plan :focus-visible,.bsi-interest-panel :focus-visible{outline:3px solid #2946a4;outline-offset:4px}
+#founding,#plans{scroll-margin-top:100px}
+@media(max-width:760px){.bsi-interest-layout{grid-template-columns:1fr}.bsi-interest-contact{padding:16px}}
+/* OFS-004: complementary analytical sample, existing Editorial Signature */
+.bsi-analytical{background:#fff;border-top:1px solid #d5d8df;padding:clamp(42px,6vw,78px) 0;scroll-margin-top:95px}
+.bsi-analytical-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,6vw,76px);align-items:start}
+.bsi-analytical h2{font-size:clamp(1.8rem,3.4vw,2.65rem);line-height:1.13;margin:0 0 18px}
+.bsi-analytical-layout>div>p:not(.kicker){max-width:70ch}
+.bsi-statement{font-family:"Source Serif 4",Georgia,serif;font-size:1.22rem;line-height:1.4;border-left:3px solid #2946a4;padding:12px 18px;color:#171a20;background:#f8f8f5}
+.bsi-sample-box{background:#f8f8f5;border:1px solid #d5d8df;border-top:4px solid #2946a4;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.bsi-sample-box h3{margin:0;font-size:1.5rem;line-height:1.25}.bsi-sample-box p{margin:0}.bsi-sample-box a{max-width:100%;overflow-wrap:anywhere;white-space:normal}.bsi-sample-box .button{text-align:left}
+@media(max-width:760px){.bsi-analytical-layout{grid-template-columns:minmax(0,1fr)}}
